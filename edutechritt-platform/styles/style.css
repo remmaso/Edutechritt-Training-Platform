@@ -1,0 +1,173 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #050b25;
+  font-family: Arial, sans-serif;
+}
+
+/* GRID LAYOUT */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+/* CARD DESIGN */
+.course-card {
+  background: #0b1c3d;
+  border-radius: 15px;
+  text-align: center;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 140, 255, 0.4);
+}
+
+/* CARD IMAGE */
+.course-card img {
+  width: 100%;
+  height: auto;
+}
+
+/* CARD TITLE */
+.course-card h3 {
+  padding: 15px;
+  font-size: 15px;
+}
+
+/* FLASH / GLOW EFFECT */
+.flash {
+  animation: glow 1.8s infinite alternate;
+}
+
+/* KEYFRAMES */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 10px #0066ff;
+  }
+  50% {
+    box-shadow: 0 0 30px #00ccff;
+  }
+  100% {
+    box-shadow: 0 0 45px #3399ff;
+  }
+}
+
+/* HOVER EFFECT */
+.course-card:hover {
+  transform: scale(1.05);
+  transition: 0.3s ease;
+}
+
+.visitor-box {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  /* background: linear-gradient(135deg, #0b5ed7, #084298); */
+  color: Red;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  z-index: 9999;
+  min-width: 220px;
+}
+
+.visitor-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.visitor-count {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.visitor-note {
+  font-size: 12px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+#visitorNumber {
+  font-size: 22px;
+  color: #ffd700;
+}
+
+#slide-popup {
+  position: fixed;
+  top: -250px;              /* hidden above */
+  left: 20px;               /* near navbar */
+  width: 340px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 22px;
+  z-index: 9999;
+  transition: top 0.6s ease;
+  font-family: Arial, sans-serif;
+}
+
+/* Active state */
+#slide-popup.active {
+  top: 90px;                /* adjust to your navbar height */
+  animation: bounceDown 0.8s ease;
+}
+
+/* Bounce animation (top-down) */
+@keyframes bounceDown {
+  0%   { transform: translateY(-60px); }
+  60%  { transform: translateY(10px); }
+  80%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+/* Close button */
+#slide-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Heading */
+#slide-popup h3 {
+  margin-top: 0;
+  color: #0a58ca;
+}
+
+/* Button */
+.slide-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 18px;
+  background: #0a58ca;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.slide-btn:hover {
+  background: #084298;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  #slide-popup {
+    width: 92%;
+    left: 4%;
+    top: -300px;
+  }
+
+  #slide-popup.active {
+    top: 70px;
+  }
+}
+
+
+
